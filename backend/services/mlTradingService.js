@@ -13,7 +13,7 @@ export async function getMlHealth() {
 
       method: 'GET',
       headers: { 'Accept': 'application/json' },
-      signal: AbortSignal.timeout(15000)
+      signal: AbortSignal.timeout(90000)
     });
 
     if (!res.ok) {
@@ -88,7 +88,7 @@ export async function getStockPrediction({ symbol, instrumentKey, stockName }) {
         'Accept': 'application/json',
         'Authorization': token ? `Bearer ${token}` : ''
       },
-      signal: AbortSignal.timeout(30000) // Upstox history fetch can take several seconds
+      signal: AbortSignal.timeout(120000) // Upstox history fetch can take several seconds
     });
 
     if (!res.ok) {
